@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "Bash(export PATH=\"$PATH:/opt/homebrew/bin:/usr/local/bin\")",
+      "Bash(npm --version)",
+      "Bash(mdfind -name node)",
+      "Bash(/opt/homebrew/bin/brew --version)"
+    ]
+  }
+}
