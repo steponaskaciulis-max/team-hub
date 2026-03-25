@@ -1,6 +1,10 @@
 import { app, shell, BrowserWindow, ipcMain, Notification } from 'electron'
 import { join } from 'path'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
+import { autoUpdater } from 'electron-updater'
+
+// Configure auto-updater for GitHub Releases
+autoUpdater.checkForUpdatesAndNotify()
 
 function createWindow() {
   const mainWindow = new BrowserWindow({
@@ -35,6 +39,19 @@ function createWindow() {
   }
 }
 
+// Auto-updater events
+autoUpdater.on('update-available', () => {
+  console.log('Update available')
+})
+
+autoUpdater.on('update-downloaded', () => {
+  console.log('Update downloaded, will install on quit')
+})
+
+autoUpdater.on('error', (err) => {
+  console.log('Auto-updater error:', err)
+})
+
 app.whenReady().then(() => {
   electronApp.setAppUserModelId('com.teamhub.ngo')
 
@@ -49,6 +66,9 @@ app.whenReady().then(() => {
   })
 
   ipcMain.handle('app:version', () => app.getVersion())
+
+  // Check for updates
+  autoUpdater.checkForUpdatesAndNotify()
 
   createWindow()
 
